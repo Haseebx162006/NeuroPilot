@@ -1,19 +1,18 @@
 from common.domain.domain.SensorReading import SensorReading
+from fuzzy.FuzzyEngine import FuzzyEngine
 from symbolic.fact.Fact import Fact
 from symbolic.rule.Decision import Decision
 from symbolic.rule.Rule import Rule
-from symbolic.rule.rules.Rules import TODO, FuzzyBrakeIntensity
-
+from typing import Callable
 
 def CornerBrakingAction(
-    fact: Fact,
     sensorReading: SensorReading,
-    brakingFuzzyLogic: FuzzyBrakeIntensity
+    brakingFuzzyLogic: Callable[[float, float], float]
 ) -> Decision:
     decision = Decision()
 
     decision.throttleMax = 0.0
-    decision.brakeMin = brakingFuzzyLogic(fact, sensorReading)
+    decision.brakeMin = brakingFuzzyLogic(sensorReading.speed, sensorReading.curvatureOfRoad)
 
     return decision
 
@@ -22,5 +21,5 @@ CornerBraking = Rule(
     id = "R4 CornerBraking",
     priority = 85,
     condition = lambda fact, sensor, action: fact.sharpTurn and fact.speedHigh,
-    action = lambda fact, sensor: CornerBrakingAction(fact, sensor, TODO())
+    action = lambda fact, sensor: CornerBrakingAction(sensor, FuzzyEngine.breakEngine)
 )

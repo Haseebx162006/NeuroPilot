@@ -16,8 +16,3 @@ class Decision:
     steerBias: float = 0.0 # additive, in [-1, 1]
     strategy: Strategy = Strategy.CRUISE
     explanation: list[str] = field(default_factory=list)
-
-    @staticmethod
-    def makeDecision(rules: list[Rule], facts: Fact, sensorReading: SensorReading) -> Decision:
-        # TODO
-        pass
