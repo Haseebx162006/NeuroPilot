@@ -20,8 +20,6 @@ from symbolic.rule.rules.Recovery import Recovery
 def TODO():
     pass
 # TODO implement these
-FuzzyCollisionRisk = Callable[[Fact, SensorReading], float] 
-FuzzyBrakeIntensity = Callable[[Fact, SensorReading], float] 
 AStartWayPintSteerBias = Callable[[Fact, SensorReading], float]
 
 Rules: list[Rule] = [

@@ -1,20 +1,21 @@
 from common.domain.domain.SensorReading import SensorReading
+from fuzzy.FuzzyEngine import FuzzyEngine
 from symbolic.fact.Fact import Fact
 from symbolic.rule.Decision import Decision
 from symbolic.rule.Rule import Rule
 from symbolic.rule.rules.Rules import TODO
-from symbolic.rule.Strategy import Strategy, FuzzyCollisionRisk
-
+from symbolic.rule.Strategy import Strategy
+from typing import Callable
 
 def CollionAvoidanceAction(
     fact: Fact,
     sensorReading: SensorReading,
-    brakingFuzzyLogic: FuzzyCollisionRisk
+    brakingFuzzyLogic: Callable[[float, float], float]
 ) -> Decision:
     decision = Decision()
 
     decision.throttleMax = 0.2
-    decision.brakeMin = brakingFuzzyLogic(fact, sensorReading)
+    decision.brakeMin = brakingFuzzyLogic(sensorReading.opponentGapInMeter, sensorReading.opponentClosingSpeed)
     decision.strategy = Strategy.EVADE
 
     if (fact.sideFreeLeft and not fact.sideFreeRight):
@@ -35,5 +36,5 @@ CollionAvoidance = Rule(
     id = "R3 CollionAvoidance",
     priority = 90,
     condition = lambda fact, sensor, action: fact.opponentNear and fact.collisionRiskHigh,
-    action = lambda fact, sensor: CollionAvoidanceAction(fact, sensor, TODO())
+    action = lambda fact, sensor: CollionAvoidanceAction(fact, sensor, FuzzyEngine.fuzzyCollisionRisk)
 )
