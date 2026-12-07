@@ -74,3 +74,19 @@ class SensorReading:
     opponentGapInMeter: float | None
     opponentClosingSpeed: float
     timeToCollide: float
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, SensorReading):
+            return NotImplemented
+        return (
+            self.speed == other.speed
+            and self.steer == other.steer
+            and self.headingError == other.headingError
+            and self.lateralOffset == other.lateralOffset
+            and self.halfWidth == other.halfWidth
+            and np.array_equal(self.rays, other.rays)
+            and self.curvatureOfRoad == other.curvatureOfRoad
+            and self.opponentGapInMeter == other.opponentGapInMeter
+            and self.opponentClosingSpeed == other.opponentClosingSpeed
+            and self.timeToCollide == other.timeToCollide
+        )
