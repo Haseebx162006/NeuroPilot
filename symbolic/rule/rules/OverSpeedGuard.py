@@ -1,6 +1,5 @@
 from common.domain.domain.SensorReading import SensorReading
 from fuzzy.FuzzyEngine import FuzzyEngine
-from symbolic.fact.Fact import Fact
 from symbolic.rule.Decision import Decision
 from symbolic.rule.Rule import Rule
 from typing import Callable
@@ -21,6 +20,6 @@ def OverSpeedGuardAction(
 OverSpeedGuard = Rule(
     id = "R5 OverSpeedGuard",
     priority = 80,
-    condition = lambda fact, sensor, action: fact.overspeedForCorner,
-    action = lambda fact, sensor: OverSpeedGuardAction(sensor, FuzzyEngine.breakEngine)
+    condition = lambda fact, _: fact.overspeedForCorner,
+    action = lambda fact, sensor, _: OverSpeedGuardAction(sensor, FuzzyEngine.breakEngine)
 )

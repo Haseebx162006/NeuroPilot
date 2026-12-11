@@ -28,11 +28,11 @@ def OvertakeAction(
 Overtake = Rule(
     id = "R8 Overtake",
     priority = 60,
-    condition = lambda fact, sensor, action: (
+    condition = lambda fact, sensor, _: (
         fact.opponentNear and
         sensor.opponentClosingSpeed > 0 and
         (fact.sideFreeRight or fact.sideFreeLeft) and
         not fact.collisionRiskHigh
     ),
-    proposedAction = OvertakeAction
+    proposedAction = lambda fact, sensorReading, _: OvertakeAction(fact, sensorReading)
 )

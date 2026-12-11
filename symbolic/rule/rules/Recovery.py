@@ -1,12 +1,11 @@
 from common.domain.domain.SensorReading import SensorReading
-from symbolic.fact.Fact import Fact
 from symbolic.rule.Rule import Rule
 from symbolic.rule.Decision import Decision
 from symbolic.rule.RuleConstant import k_d, k_p
 from symbolic.rule.Strategy import Strategy
 
 
-def RecoveryAction(fact: Fact, sensorReading: SensorReading) -> Decision:
+def RecoveryAction(sensorReading: SensorReading) -> Decision:
     decision = Decision()
     decision.strategy = Strategy.RECOVER
     decision.throttleMax = 0.3
@@ -22,6 +21,6 @@ def RecoveryAction(fact: Fact, sensorReading: SensorReading) -> Decision:
 Recovery = Rule(
     id = "R1 Recovery",
     priority = 100,
-    condition = lambda fact, sensor, action: fact.outsideTrack,
-    action = RecoveryAction
+    condition = lambda fact, _: fact.outsideTrack,
+    action = lambda fact, sensorReading, _: RecoveryAction(sensorReading)
 )

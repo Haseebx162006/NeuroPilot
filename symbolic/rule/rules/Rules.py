@@ -1,7 +1,3 @@
-
-from typing import Callable
-from common.domain.domain.SensorReading import SensorReading
-from symbolic.fact.Fact import Fact
 from symbolic.rule.Rule import Rule
 from symbolic.rule.rules.AntiSpin import AntiSpin
 from symbolic.rule.rules.AntiTimidity import AntiTimidity
@@ -16,11 +12,6 @@ from symbolic.rule.rules.ObstacleDetour import ObstacleDetour
 from symbolic.rule.rules.OverSpeedGuard import OverSpeedGuard
 from symbolic.rule.rules.Overtake import Overtake
 from symbolic.rule.rules.Recovery import Recovery
-
-def TODO():
-    pass
-# TODO implement these
-AStartWayPintSteerBias = Callable[[Fact, SensorReading], float]
 
 Rules: list[Rule] = [
     Recovery,

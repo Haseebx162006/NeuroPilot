@@ -76,6 +76,7 @@ class RacingEnv(gym.Env):
 
         # Renderer (created lazily only if render() is called)
         self._renderer = None
+        self.obstacles = NotImplementedError("Hasseb bhai ap is variable me sare obstacles or unki x or y position and size as radius add kardien gien ? ")
 
     def decode_action(self, action: np.ndarray) -> PhysicalAction:
         """Convert normalized [-1, 1] policy action into physical [steer, throttle, brake]."""

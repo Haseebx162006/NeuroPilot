@@ -3,7 +3,6 @@ from fuzzy.FuzzyEngine import FuzzyEngine
 from symbolic.fact.Fact import Fact
 from symbolic.rule.Decision import Decision
 from symbolic.rule.Rule import Rule
-from symbolic.rule.rules.Rules import TODO
 from symbolic.rule.Strategy import Strategy
 from typing import Callable
 
@@ -35,6 +34,6 @@ def CollionAvoidanceAction(
 CollionAvoidance = Rule(
     id = "R3 CollionAvoidance",
     priority = 90,
-    condition = lambda fact, sensor, action: fact.opponentNear and fact.collisionRiskHigh,
-    action = lambda fact, sensor: CollionAvoidanceAction(fact, sensor, FuzzyEngine.fuzzyCollisionRisk)
+    condition = lambda fact, _: fact.opponentNear and fact.collisionRiskHigh,
+    action = lambda fact, sensor, _: CollionAvoidanceAction(fact, sensor, FuzzyEngine.fuzzyCollisionRisk)
 )
